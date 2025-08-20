@@ -39,14 +39,13 @@ if ($lga && $school && $mentor) {
     // 4. Student global count
     $stmtStudent = $db->conn->query("SELECT COUNT(*) AS total FROM students");
     $studentCount = $stmtStudent->fetch(PDO::FETCH_ASSOC)['total'] + 1;
-    $studentCode = str_pad($studentCount, 8, '0', STR_PAD_LEFT);
+    $studentCode = str_pad($studentCount, 5, '0', STR_PAD_LEFT);
 
     // Final RegNo format: LGA/School/Mentor/Student
     echo "{$lgaCode}/{$schoolCode}/{$mentorCode}/{$studentCode}";
 }
 
 ?>
-
 
 <?php
 // require '../Database.php';

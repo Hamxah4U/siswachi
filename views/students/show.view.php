@@ -8,12 +8,12 @@ require 'model/Database.php'
 <!-- Service Start -->
 <div class="container mt-5">
   <div class="card shadow-lg border-left-primary">
-     <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap">
       <h4 class="mb-0 text-white"><a href="/" class="text-white">Student Enrolment</a></h4>
       <h4 class="mb-0">
         <strong><a href="#" class="text-white text-decoration-underline">List of student</a></strong>
       </h4>
-  </div>
+    </div>
     <div class="card-body">
       <table id="studentTable" class="table table-striped display responsive nowrap" style="width:100%">
         <thead>
@@ -28,18 +28,38 @@ require 'model/Database.php'
         </thead>
         <tbody>
           <?php
-            $sql = $db->conn->prepare('SELECT * FROM `students` ORDER BY `id` DESC');
-            $sql->execute();
-            $row = $sql->fetchAll(PDO::FETCH_ASSOC);
-            $i = 1;
-            foreach($row as $student):?>
+          $sql = $db->conn->prepare('SELECT * FROM `students` ORDER BY `id` DESC');
+          $sql->execute();
+          $row = $sql->fetchAll(PDO::FETCH_ASSOC);
+          $i = 1;
+          foreach ($row as $student): ?>
             <tr>
               <td><?= $i++ ?></td>
               <td><?= $student['fullname'] ?></td>
-              <!-- <td><?php // $student['name'] ?></td> -->
+              <!-- <td><?php // $student['name'] 
+                        ?></td> -->
               <td><?= $student['regno'] ?></td>
+
               <td>
-                <img src="../../model/students/uploads/<?= $student['passport'] ?>" alt="passport" width="50"  style="border-radius:50%; object-fit:cover;">
+                <?php
+                $passportFile = $student['passport']; 
+                $uploadDir    = __DIR__ . "/../../model/students/uploads/"; 
+                $uploadUrl    = "../../model/students/uploads/";          
+                $defaultUrl   = "../../img/passport.jpg";
+
+                if (!empty($passportFile) && file_exists($uploadDir . $passportFile)) {
+                  $imagePath = $uploadUrl . $passportFile;
+                } else {
+                  $imagePath = $defaultUrl;
+                }
+                ?>
+
+                <img
+                  src="<?= $imagePath ?>"
+                  alt="Passport"
+                  class="img-thumbnail mb-2"
+                  style="border-radius:50%; object-fit:cover;"
+                  width="50">
               </td>
               <td>
                 <a href="/edit-student?id=<?= $student['id'] ?>" class="btn btn-sm btn-warning">Edit</a>
@@ -57,7 +77,7 @@ require 'model/Database.php'
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 
 <script>
-  $(document).ready(function () {
+  $(document).ready(function() {
     $('#studentTable').DataTable({
       responsive: true,
       pageLength: 10,

@@ -6,6 +6,8 @@ require 'model/Database.php'
 
 <!-- Service Start -->
 <div class="container mt-5">
+  <!-- <img src="../../img/siswachilogo_2.png" alt="" srcset="" width="100%"> -->
+  
   <div class="card shadow-lg border-left-primary">
      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap">
       <h4 class="mb-0">Student Enrolment</h4>
@@ -74,7 +76,7 @@ require 'model/Database.php'
         </div>
 
         <div class="form-group">
-          <label for="matricNumber">Mento<span class="text-danger"></span></label>
+          <label for="matricNumber">Mentor<span class="text-danger"></span></label>
           <select name="mentor" id="mentor" class="form-control">
             <option value=""></option>
           </select>
@@ -153,7 +155,7 @@ require 'model/Database.php'
   </div>
 </div>
 
-<div class="modal fade" id="autoShowModal" tabindex="-1" aria-labelledby="autoShowModalLabel" aria-hidden="true">
+<div class="modal fade" id="autoShowModal____" tabindex="-1" aria-labelledby="autoShowModalLabel" aria-hidden="true">
   <div class="modal-dialog" style="padding:20px;margin-top:30px">
       <div class="modal-content">
         <div class="modal-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap">
